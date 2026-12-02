@@ -1,0 +1,23 @@
+# Secrets and sign-in files: never commit
+.env
+.env.*
+!.env.example
+credentials.json
+token.json
+client_secret*.json
+service-account*.json
+*.pem
+*.key
+
+# Local output
+logs/
+*.log
+
+# Python and tool caches
+.venv/
+__pycache__/
+.pytest_cache/
+.coverage
+
+# OS files
+.DS_Store

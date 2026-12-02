@@ -1,0 +1,8 @@
+anthropic
+python-dotenv
+google-api-python-client
+google-auth
+google-auth-oauthlib
+curl_cffi
+parallel-web
+agentmail

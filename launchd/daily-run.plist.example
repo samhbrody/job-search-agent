@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Runs every daily task, then emails a one-page report. Install from the repo folder:
+    sed "s|__REPO_DIR__|$PWD|g" launchd/daily-run.plist.example > ~/Library/LaunchAgents/local.job-search-agent.daily-run.plist
+    launchctl load ~/Library/LaunchAgents/local.job-search-agent.daily-run.plist
+  Try it now:  launchctl start local.job-search-agent.daily-run
+  Stop it:     launchctl unload ~/Library/LaunchAgents/local.job-search-agent.daily-run.plist
+  It WRITES to the sheet and calls the Anthropic and Parallel APIs. Trying it now does all of that.
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>local.job-search-agent.daily-run</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>__REPO_DIR__/.venv/bin/python</string>
+        <string>daily_run.py</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>__REPO_DIR__</string>
+
+    <!-- Every day at 8:00 AM. If the Mac is asleep, it runs on wake. -->
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>8</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+
+    <!-- Only a report that could not be sent, or a crash of the runner itself, lands here. -->
+    <key>StandardErrorPath</key>
+    <string>__REPO_DIR__/logs/daily-run-failures.log</string>
+</dict>
+</plist>
